@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-131853-0B99-ChammamCauchyPositivityAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For which normalized real polynomial functionals $w$ does the positivity index $J(w)$ equal the corresponding expression in Theorem 3.1(a) or (b)? With $m_n=w(X^n)$, the two expressions are\n\n$$\nB_1=\\frac{2m_2}{m_1^2}-1 \\quad (m_1\\ne 0), \\qquad\nB_2=\\frac{2m_4}{m_2^2}-1-\\frac{2m_3^2}{m_2^3} \\quad (m_1=0,\\ m_2>0).\n$$\n\nDetermine whether both of the following criteria hold for every $w$ in the corresponding branch.\n\n- In branch (a), $J(w)=B_1$ if and only if $B_1=0$, or $B_1>0$ and $w=(\\delta_{B_1m_1})^{1/B_1}$, where $\\delta_c(p)=p(c)$.\n- In branch (b), $J(w)=B_2$ if and only if $B_2=0$, or $B_2>0$ and $w=(\\rho_{a,b})^{1/B_2}$ with $a=m_3/m_2$ and $b=B_2m_2$. For $b>0$, define the normalized mean-zero two-point functional by\n$$\nr_\\pm=\\frac{a\\pm\\sqrt{a^2+4b}}2, \\qquad\n\\rho_{a,b}=\\frac{-r_-}{r_+-r_-}\\delta_{r_+}\n+\\frac{r_+}{r_+-r_-}\\delta_{r_-}.\n$$\n\nFor a nonpositive $B_i$, the uniform upper bound is $\\max(0,B_i)$. The criteria use equality with the formula $B_i$ itself.",
+          "title": "Chammam’s Question 7.5 on equality in the Cauchy positivity bounds",
+          "value": "The bounds depend on the first four raw moments. Their equality cases identify exactly when these low-order moments determine the whole normalized functional through its Cauchy power, including two-point endpoints with unequal masses."
+        },
+        "zh": {
+          "statement": "哪些归一化实多项式线性泛函 $w$ 的正性指数 $J(w)$ 等于定理 3.1(a) 或 (b) 中相应的表达式？记 $m_n=w(X^n)$，两式分别为\n\n$$\nB_1=\\frac{2m_2}{m_1^2}-1 \\quad (m_1\\ne 0), \\qquad\nB_2=\\frac{2m_4}{m_2^2}-1-\\frac{2m_3^2}{m_2^3} \\quad (m_1=0,\\ m_2>0).\n$$\n\n判断以下两个取等判据是否分别对相应分支中的所有 $w$ 成立。\n\n- 在 (a) 中，$J(w)=B_1$ 当且仅当 $B_1=0$，或 $B_1>0$ 且 $w=(\\delta_{B_1m_1})^{1/B_1}$，其中 $\\delta_c(p)=p(c)$。\n- 在 (b) 中，$J(w)=B_2$ 当且仅当 $B_2=0$，或 $B_2>0$ 且 $w=(\\rho_{a,b})^{1/B_2}$，其中 $a=m_3/m_2$、$b=B_2m_2$。当 $b>0$ 时，归一化零均值两点泛函定义为\n$$\nr_\\pm=\\frac{a\\pm\\sqrt{a^2+4b}}2, \\qquad\n\\rho_{a,b}=\\frac{-r_-}{r_+-r_-}\\delta_{r_+}\n+\\frac{r_+}{r_+-r_-}\\delta_{r_-}.\n$$\n\n当 $B_i$ 非正时，统一上界为 $\\max(0,B_i)$。以上判据考察与公式 $B_i$ 本身的等号。",
+          "title": "Chammam 问题 7.5：柯西幂正性指数上界的取等条件",
+          "value": "这些上界由前四阶原始矩给出。取等分类刻画了何时可以由这些低阶矩通过柯西幂确定整个归一化泛函，并涵盖两点质量不相等的端点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wathek Chammam"
+        ],
+        "locator": "§7, p. 9, Question 7.5, “For which functionals is the bound of Theorem 3.1 attained?” 第 7 节第 9 页，问题 7.5：“For which functionals is the bound of Theorem 3.1 attained?”",
+        "path": "README.md",
+        "prior_credit": "Chammam establishes the moment bounds in Theorem 3.1 and proves attainment for powers of a nonzero Dirac functional in Theorem 6.1 and Remark 6.2(iii), and for the symmetric two-point family in Theorem 6.3 and the paragraph following Corollary 6.4. Theorem 3.1(c) gives the zero index for the remaining non-Dirac branch, and §1 gives the infinite index for evaluation at zero.",
+        "revision": "3c70b70b73326fa1d44a11c9ffd6744087f90eec",
+        "sha256": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636"
+      },
+      "state": "preparing",
+      "target_digest": "29235502541afb81d58953015f0f358c0a8c5f777068f2d19dc26bfd6754b354"
+    }
+  }
 }
