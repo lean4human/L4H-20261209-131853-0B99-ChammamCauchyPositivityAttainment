@@ -24,6 +24,30 @@
           "value": "这些上界由前四阶原始矩给出。取等分类刻画了何时可以由这些低阶矩通过柯西幂确定整个归一化泛函，并涵盖两点质量不相等的端点。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent zero belongs to every positivity set. A nonpositive printed value forces J = 0 in either branch, so only a zero printed value is attained literally. The uniform capped bound J ≤ max(0,Bᵢ) follows from the same boundary results. At a negative printed value the interval as printed cannot contain exponent zero. The positive-exponent restriction and zero feasibility give the cap.",
+        "correspondence": {
+          "conclusion": "Each branch gives a biconditional for equality with the printed real formula. At zero equality holds, and at positive bounds the canonical Cauchy-power identity is necessary and sufficient.",
+          "correspondence": "The normalized subtype, formal-series definitions, branch tests, real embeddings, and parameter expressions realize the frozen README. The positivity witness in the second branch is a proof of the displayed inequality and fixes no additional parameter.",
+          "definitions": "The normalized real linear dual, ordinary formal series, real Cauchy powers, weak positivity, and extended real supremum follow §1 and §2. Evaluation and the weighted root formula give the two canonical endpoints.",
+          "hypotheses": "The target quantifies over all normalized real polynomial functionals. Part (a) requires m₁ ≠ 0. Part (b) requires m₁ = 0 and m₂ > 0. The reciprocal endpoint descriptions require a positive corresponding bound.",
+          "reviewer": "site-review-a7OcQ8WcIFgXRwnlnHHPntFSRkQRsJlUBbiSdYxxPSE",
+          "scope": "The classification concerns the moment formulas of Theorem 3.1(a) and (b). Part (c) and the index of δ₀ are already given in the paper. The interval and Hermite questions in §7 are distinct. The paper establishes the §6 examples and the pinned TrureTuring declaration gives the full criterion.",
+          "source_statement": "Question 7.5 on p. 9 of arXiv:2611.33244v1 asks for the functionals attaining the bound in Theorem 3.1. The two moment formulas are parts (a) and (b) on p. 3."
+        },
+        "dependencies": "The definitions correspond to §1 and Lemmas 2.1 and 2.3. The formulas come from Theorem 3.1 and the prior examples from §6. The fixed TrureTuring declarations result, bound1_boundary, and bound2_boundary support the full classification and the corrected boundary.",
+        "domains": "The domain is the full normalized real linear dual of ℝ[X]. The powers use real scalars, positivity tests all real polynomial squares, and the index uses EReal.",
+        "evidence": {
+          "audit_sha256": "14f8407c03baae8e42088255f6915d8c3a976eb93e9830d03223f3f813edadfb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff09f29402d940552250ebbfc0b1bf6384f4663962f6a85b85ff3b38e054dd22"
+        },
+        "nonvacuity": "The paper’s nonzero Dirac and symmetric two-point examples inhabit the two positive-bound branches. Signed combinations of these evaluations realize zero and negative printed bounds.",
+        "preparer": "site-publication-3c70b70b73326fa1d44a11c9ffd6744087f90eec",
+        "reviewer": "site-review-a7OcQ8WcIFgXRwnlnHHPntFSRkQRsJlUBbiSdYxxPSE",
+        "source_sha256": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636",
+        "target_digest": "29235502541afb81d58953015f0f358c0a8c5f777068f2d19dc26bfd6754b354"
+      },
       "source": {
         "authors": [
           "Wathek Chammam"
@@ -34,7 +58,7 @@
         "revision": "3c70b70b73326fa1d44a11c9ffd6744087f90eec",
         "sha256": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "29235502541afb81d58953015f0f358c0a8c5f777068f2d19dc26bfd6754b354"
     }
   }
