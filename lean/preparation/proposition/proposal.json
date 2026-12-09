@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The functional $w:\\mathbb R[X]\\to\\mathbb R$ is $\\mathbb R$-linear and $w(1)=1$.",
+      "id": "normalized-functionals-and-moments",
+      "lean_fragment": "abbrev ChammamCauchyAttainment.Functional := {w : Polynomial ℝ →ₗ[ℝ] ℝ // w 1 = 1}\n\nopen ChammamCauchyAttainment\n\n/-- The raw moment of order n. -/\nnoncomputable def ChammamCauchyAttainment.moment (w : Functional) (n : ℕ) : ℝ :=\n  w.val (X ^ n)\n\n/-- The ordinary formal moment series, with the raw moments as coefficients. -/\nnoncomputable def ChammamCauchyAttainment.series (w : Functional) : PowerSeries ℝ :=\n  PowerSeries.mk (moment w)\n\nprivate theorem chammamSeriesNormalized (w : Functional) :\n    (series w).constantCoeff = 1 := by\n  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, series, PowerSeries.coeff_mk, moment, pow_zero]\n  exact w.property",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s\\in\\mathbb R$, define the Cauchy power $w^s$ by its ordinary formal moment series $G_{w^s}(t)=\\exp(s\\log G_w(t))$, where $G_w(t)=\\sum_{n\\ge0}w(X^n)t^n\\in\\mathbb R[[t]]$.",
+      "id": "real-cauchy-power",
+      "lean_fragment": "private noncomputable def chammamOfSeries (f : PowerSeries ℝ) (hf : f.constantCoeff = 1) : Functional := by\n  let L := (Polynomial.basisMonomials ℝ).constr ℝ (fun n => PowerSeries.coeff n f)\n  refine ⟨L, ?_⟩\n  have h := (Polynomial.basisMonomials ℝ).constr_basis ℝ\n    (fun n => PowerSeries.coeff n f) 0\n  simpa [L, Polynomial.coe_basisMonomials, PowerSeries.coeff_zero_eq_constantCoeff_apply, hf]\n    using h\n\nprivate theorem chammamScaledLogConstantCoeff (w : Functional) (s : ℝ) :\n    (s • PowerSeries.logOf (series w)).constantCoeff = 0 := by\n  rw [PowerSeries.constantCoeff_smul, PowerSeries.constantCoeff_logOf (chammamSeriesNormalized w),\n    smul_zero]\n\n/-- Arbitrary real Cauchy powers, by formal substitution in the exponential series. -/\nnoncomputable def ChammamCauchyAttainment.cauchyPower (w : Functional) (s : ℝ) : Functional :=\n  chammamOfSeries ((PowerSeries.exp ℝ).subst (s • PowerSeries.logOf (series w))) (by\n    rw [PowerSeries.constantCoeff_eq,\n      PowerSeries.constantCoeff_subst_of_constantCoeff_zero (chammamScaledLogConstantCoeff w s),\n      PowerSeries.constantCoeff_exp, map_one])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positivity means $u(p^2)\\ge0$ for every $p\\in\\mathbb R[X]$. Set $I_p(w)=\\{s\\in\\mathbb R:s\\ge0,\\ w^s\\text{ is positive}\\}$ and $J(w)=\\sup I_p(w)$ in the extended real numbers. In particular $0\\in I_p(w)$.",
+      "id": "positivity-set-and-index",
+      "lean_fragment": "def ChammamCauchyAttainment.Positive (w : Functional) : Prop :=\n  ∀ p : Polynomial ℝ, 0 ≤ w.val (p ^ 2)\n\n/-- The nonnegative, real exponents at which the Cauchy powers are positive. -/\ndef ChammamCauchyAttainment.Ip (w : Functional) : Set ℝ :=\n  {s | 0 ≤ s ∧ Positive (cauchyPower w s)}\n\n/-- The supremum of the nonnegative real positive exponents, allowing an infinite index. -/\nnoncomputable def ChammamCauchyAttainment.J (w : Functional) : EReal :=\n  sSup ((fun s : ℝ => (s : EReal)) '' Ip w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $m_n=w(X^n)$, the two expressions are\n\n$$\nB_1=\\frac{2m_2}{m_1^2}-1 \\quad (m_1\\ne 0), \\qquad\nB_2=\\frac{2m_4}{m_2^2}-1-\\frac{2m_3^2}{m_2^3} \\quad (m_1=0,\\ m_2>0).\n$$",
+      "id": "printed-moment-formulas",
+      "lean_fragment": "noncomputable def ChammamCauchyAttainment.bound1 (w : Functional) : ℝ :=\n  2 * moment w 2 / moment w 1 ^ 2 - 1\n\n/-- The printed bound in the zero-mean, positive second moment branch. -/\nnoncomputable def ChammamCauchyAttainment.bound2 (w : Functional) : ℝ :=\n  2 * moment w 4 / moment w 2 ^ 2 - 1 - 2 * moment w 3 ^ 2 / moment w 2 ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In branch (a), $J(w)=B_1$ if and only if $B_1=0$, or $B_1>0$ and $w=(\\delta_{B_1m_1})^{1/B_1}$, where $\\delta_c(p)=p(c)$.",
+      "id": "nonzero-first-moment-criterion",
+      "lean_fragment": "(moment w 1 ≠ 0 →\n      (J w = (bound1 w : EReal) ↔ bound1 w = 0 ∨\n        (0 < bound1 w ∧ w = cauchyPower (dirac (bound1 w * moment w 1)) (bound1 w)⁻¹))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $b>0$, define the normalized mean-zero two-point functional by\n$$\nr_\\pm=\\frac{a\\pm\\sqrt{a^2+4b}}2, \\qquad\n\\rho_{a,b}=\\frac{-r_-}{r_+-r_-}\\delta_{r_+}\n+\\frac{r_+}{r_+-r_-}\\delta_{r_-}.\n$$",
+      "id": "two-point-endpoint",
+      "lean_fragment": "private noncomputable def rootPlus (a b : ℝ) : ℝ := (a + Real.sqrt (a ^ 2 + 4 * b)) / 2\nprivate noncomputable def rootMinus (a b : ℝ) : ℝ := (a - Real.sqrt (a ^ 2 + 4 * b)) / 2\n\nprivate noncomputable def weightPlus (a b : ℝ) : ℝ := -rootMinus a b / (rootPlus a b - rootMinus a b)\nprivate noncomputable def weightMinus (a b : ℝ) : ℝ := rootPlus a b / (rootPlus a b - rootMinus a b)\n\nprivate theorem chammamWeightsSum (a : ℝ) {b : ℝ} (hb : 0 < b) :\n    weightPlus a b + weightMinus a b = 1 := by\n  have hdiscr : 0 < a ^ 2 + 4 * b := by positivity\n  have hd : 0 < rootPlus a b - rootMinus a b := by\n    unfold rootPlus rootMinus\n    linarith [Real.sqrt_pos.2 hdiscr]\n  unfold weightPlus weightMinus\n  rw [← add_div, div_eq_iff hd.ne']\n  ring\n\n/-- The mean-zero, normalized positive functional at the two roots of `X² - aX - b`. -/\nnoncomputable def ChammamCauchyAttainment.twoPoint (a b : ℝ) (hb : 0 < b) : Functional :=\n  ⟨weightPlus a b • (dirac (rootPlus a b)).val +\n    weightMinus a b • (dirac (rootMinus a b)).val, by\n      change weightPlus a b * (dirac (rootPlus a b)).val 1 +\n        weightMinus a b * (dirac (rootMinus a b)).val 1 = 1\n      rw [(dirac (rootPlus a b)).property, (dirac (rootMinus a b)).property, mul_one, mul_one]\n      exact chammamWeightsSum a hb⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In branch (b), $J(w)=B_2$ if and only if $B_2=0$, or $B_2>0$ and $w=(\\rho_{a,b})^{1/B_2}$ with $a=m_3/m_2$ and $b=B_2m_2$.",
+      "id": "centered-positive-second-moment-criterion",
+      "lean_fragment": "(moment w 1 = 0 → ∀ h₂ : 0 < moment w 2,\n      (J w = (bound2 w : EReal) ↔ bound2 w = 0 ∨\n        ∃ hB : 0 < bound2 w, w = cauchyPower\n          (twoPoint (moment w 3 / moment w 2) (bound2 w * moment w 2) (mul_pos hB h₂))\n          (bound2 w)⁻¹))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonpositive $B_i$, the uniform upper bound is $\\max(0,B_i)$. The criteria use equality with the formula $B_i$ itself.",
+      "id": "nonpositive-bound-boundary",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ w : Functional,\n    (moment w 1 ≠ 0 →\n      (J w = (bound1 w : EReal) ↔ bound1 w = 0 ∨\n        (0 < bound1 w ∧ w = cauchyPower (dirac (bound1 w * moment w 1)) (bound1 w)⁻¹))) ∧\n    (moment w 1 = 0 → ∀ h₂ : 0 < moment w 2,\n      (J w = (bound2 w : EReal) ↔ bound2 w = 0 ∨\n        ∃ hB : 0 < bound2 w, w = cauchyPower\n          (twoPoint (moment w 3 / moment w 2) (bound2 w * moment w 2) (mul_pos hB h₂))\n          (bound2 w)⁻¹))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c70b70b73326fa1d44a11c9ffd6744087f90eec",
+  "reading": {
+    "en": {
+      "contribution": "The target states a complete equivalence for each printed moment formula, including the zero case and canonical positive-exponent Cauchy powers of Dirac or mean-zero two-point functionals.",
+      "credit": "Wathek Chammam poses Question 7.5 and proves the bounds and the Dirac and symmetric two-point attainment examples. TrureTuring’s fixed declaration result supplies the complete two-branch characterization.",
+      "motivation": "The first four raw moments give Chammam’s two explicit bounds for the positivity index. Question 7.5 asks which functionals attain those values.",
+      "statement": "For which normalized real polynomial functionals $w$ does the positivity index $J(w)$ equal the corresponding expression in Theorem 3.1(a) or (b)? With $m_n=w(X^n)$, the two expressions are\n\n$$\nB_1=\\frac{2m_2}{m_1^2}-1 \\quad (m_1\\ne 0), \\qquad\nB_2=\\frac{2m_4}{m_2^2}-1-\\frac{2m_3^2}{m_2^3} \\quad (m_1=0,\\ m_2>0).\n$$\n\nDetermine whether both of the following criteria hold for every $w$ in the corresponding branch.\n\n- In branch (a), $J(w)=B_1$ if and only if $B_1=0$, or $B_1>0$ and $w=(\\delta_{B_1m_1})^{1/B_1}$, where $\\delta_c(p)=p(c)$.\n- In branch (b), $J(w)=B_2$ if and only if $B_2=0$, or $B_2>0$ and $w=(\\rho_{a,b})^{1/B_2}$ with $a=m_3/m_2$ and $b=B_2m_2$. For $b>0$, define the normalized mean-zero two-point functional by\n$$\nr_\\pm=\\frac{a\\pm\\sqrt{a^2+4b}}2, \\qquad\n\\rho_{a,b}=\\frac{-r_-}{r_+-r_-}\\delta_{r_+}\n+\\frac{r_+}{r_+-r_-}\\delta_{r_-}.\n$$\n\nFor a nonpositive $B_i$, the uniform upper bound is $\\max(0,B_i)$. The criteria use equality with the formula $B_i$ itself.",
+      "title": "Chammam’s Question 7.5 on equality in the Cauchy positivity bounds"
+    },
+    "zh": {
+      "contribution": "冻结命题对两个原印矩公式分别给出充要判据，涵盖零值情形，并用参数由原始矩确定的 Dirac 泛函或零均值两点泛函的柯西幂描述正界取等。",
+      "credit": "Wathek Chammam 提出问题 7.5，证明矩上界以及 Dirac 幂和对称两点族的取等。TrureTuring 的固定声明 result 给出两个分支的完整分类。",
+      "motivation": "Chammam 用前四阶原始矩给出正性指数的两个显式上界，并在问题 7.5 追问哪些泛函取得这些值。",
+      "statement": "哪些归一化实多项式线性泛函 $w$ 的正性指数 $J(w)$ 等于定理 3.1(a) 或 (b) 中相应的表达式？记 $m_n=w(X^n)$，两式分别为\n\n$$\nB_1=\\frac{2m_2}{m_1^2}-1 \\quad (m_1\\ne 0), \\qquad\nB_2=\\frac{2m_4}{m_2^2}-1-\\frac{2m_3^2}{m_2^3} \\quad (m_1=0,\\ m_2>0).\n$$\n\n判断以下两个取等判据是否分别对相应分支中的所有 $w$ 成立。\n\n- 在 (a) 中，$J(w)=B_1$ 当且仅当 $B_1=0$，或 $B_1>0$ 且 $w=(\\delta_{B_1m_1})^{1/B_1}$，其中 $\\delta_c(p)=p(c)$。\n- 在 (b) 中，$J(w)=B_2$ 当且仅当 $B_2=0$，或 $B_2>0$ 且 $w=(\\rho_{a,b})^{1/B_2}$，其中 $a=m_3/m_2$、$b=B_2m_2$。当 $b>0$ 时，归一化零均值两点泛函定义为\n$$\nr_\\pm=\\frac{a\\pm\\sqrt{a^2+4b}}2, \\qquad\n\\rho_{a,b}=\\frac{-r_-}{r_+-r_-}\\delta_{r_+}\n+\\frac{r_+}{r_+-r_-}\\delta_{r_-}.\n$$\n\n当 $B_i$ 非正时，统一上界为 $\\max(0,B_i)$。以上判据考察与公式 $B_i$ 本身的等号。",
+      "title": "Chammam 问题 7.5：柯西幂正性指数上界的取等条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-131853-0B99-ChammamCauchyPositivityAttainment",
+  "review_scope": {
+    "boundary_cases": "Exponent zero belongs to every positivity set. A nonpositive printed value forces J = 0 in either branch, so only a zero printed value is attained literally. The uniform capped bound J ≤ max(0,Bᵢ) follows from the same boundary results. At a negative printed value the interval as printed cannot contain exponent zero. The positive-exponent restriction and zero feasibility give the cap.",
+    "correspondence": {
+      "conclusion": "Each branch gives a biconditional for equality with the printed real formula. At zero equality holds, and at positive bounds the canonical Cauchy-power identity is necessary and sufficient.",
+      "correspondence": "The normalized subtype, formal-series definitions, branch tests, real embeddings, and parameter expressions realize the frozen README. The positivity witness in the second branch is a proof of the displayed inequality and fixes no additional parameter.",
+      "definitions": "The normalized real linear dual, ordinary formal series, real Cauchy powers, weak positivity, and extended real supremum follow §1 and §2. Evaluation and the weighted root formula give the two canonical endpoints.",
+      "hypotheses": "The target quantifies over all normalized real polynomial functionals. Part (a) requires m₁ ≠ 0. Part (b) requires m₁ = 0 and m₂ > 0. The reciprocal endpoint descriptions require a positive corresponding bound.",
+      "reviewer": "site-review-a7OcQ8WcIFgXRwnlnHHPntFSRkQRsJlUBbiSdYxxPSE",
+      "scope": "The classification concerns the moment formulas of Theorem 3.1(a) and (b). Part (c) and the index of δ₀ are already given in the paper. The interval and Hermite questions in §7 are distinct. The paper establishes the §6 examples and the pinned TrureTuring declaration gives the full criterion.",
+      "source_statement": "Question 7.5 on p. 9 of arXiv:2611.33244v1 asks for the functionals attaining the bound in Theorem 3.1. The two moment formulas are parts (a) and (b) on p. 3."
+    },
+    "dependencies": "The definitions correspond to §1 and Lemmas 2.1 and 2.3. The formulas come from Theorem 3.1 and the prior examples from §6. The fixed TrureTuring declarations result, bound1_boundary, and bound2_boundary support the full classification and the corrected boundary.",
+    "domains": "The domain is the full normalized real linear dual of ℝ[X]. The powers use real scalars, positivity tests all real polynomial squares, and the index uses EReal.",
+    "nonvacuity": "The paper’s nonzero Dirac and symmetric two-point examples inhabit the two positive-bound branches. Signed combinations of these evaluations realize zero and negative printed bounds.",
+    "preparer": "site-publication-3c70b70b73326fa1d44a11c9ffd6744087f90eec",
+    "reviewer": "site-review-a7OcQ8WcIFgXRwnlnHHPntFSRkQRsJlUBbiSdYxxPSE",
+    "source_sha256": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636",
+    "target_digest": "29235502541afb81d58953015f0f358c0a8c5f777068f2d19dc26bfd6754b354"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wathek Chammam"
+    ],
+    "locator": "§7, p. 9, Question 7.5, “For which functionals is the bound of Theorem 3.1 attained?” 第 7 节第 9 页，问题 7.5：“For which functionals is the bound of Theorem 3.1 attained?”",
+    "path": "README.md",
+    "prior_credit": "Chammam establishes the moment bounds in Theorem 3.1 and proves attainment for powers of a nonzero Dirac functional in Theorem 6.1 and Remark 6.2(iii), and for the symmetric two-point family in Theorem 6.3 and the paragraph following Corollary 6.4. Theorem 3.1(c) gives the zero index for the remaining non-Dirac branch, and §1 gives the infinite index for evaluation at zero.",
+    "revision": "3c70b70b73326fa1d44a11c9ffd6744087f90eec",
+    "sha256": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636"
+  },
+  "source_digest": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636",
+  "sources": {
+    "README.md": {
+      "sha256": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basis\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Data.EReal.Operations\nimport Mathlib.RingTheory.PowerSeries.Log\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\n\nopen Polynomial (X)\n\n/-- A real polynomial functional whose value at 1 is 1. -/\nabbrev ChammamCauchyAttainment.Functional := {w : Polynomial ℝ →ₗ[ℝ] ℝ // w 1 = 1}\n\nopen ChammamCauchyAttainment\n\n/-- The raw moment of order n. -/\nnoncomputable def ChammamCauchyAttainment.moment (w : Functional) (n : ℕ) : ℝ :=\n  w.val (X ^ n)\n\n/-- The ordinary formal moment series, with the raw moments as coefficients. -/\nnoncomputable def ChammamCauchyAttainment.series (w : Functional) : PowerSeries ℝ :=\n  PowerSeries.mk (moment w)\n\nprivate theorem chammamSeriesNormalized (w : Functional) :\n    (series w).constantCoeff = 1 := by\n  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, series, PowerSeries.coeff_mk, moment, pow_zero]\n  exact w.property\n\n/-- Evaluation at a real point. -/\nnoncomputable def ChammamCauchyAttainment.dirac (c : ℝ) : Functional := by\n  let L : Polynomial ℝ →ₗ[ℝ] ℝ :=\n    { toFun := Polynomial.eval c\n      map_add' := fun p q => by simp\n      map_smul' := fun a p => by simp [Polynomial.smul_eq_C_mul] }\n  exact ⟨L, by simp [L]⟩\n\nprivate noncomputable def chammamOfSeries (f : PowerSeries ℝ) (hf : f.constantCoeff = 1) : Functional := by\n  let L := (Polynomial.basisMonomials ℝ).constr ℝ (fun n => PowerSeries.coeff n f)\n  refine ⟨L, ?_⟩\n  have h := (Polynomial.basisMonomials ℝ).constr_basis ℝ\n    (fun n => PowerSeries.coeff n f) 0\n  simpa [L, Polynomial.coe_basisMonomials, PowerSeries.coeff_zero_eq_constantCoeff_apply, hf]\n    using h\n\nprivate theorem chammamScaledLogConstantCoeff (w : Functional) (s : ℝ) :\n    (s • PowerSeries.logOf (series w)).constantCoeff = 0 := by\n  rw [PowerSeries.constantCoeff_smul, PowerSeries.constantCoeff_logOf (chammamSeriesNormalized w),\n    smul_zero]\n\n/-- Arbitrary real Cauchy powers, by formal substitution in the exponential series. -/\nnoncomputable def ChammamCauchyAttainment.cauchyPower (w : Functional) (s : ℝ) : Functional :=\n  chammamOfSeries ((PowerSeries.exp ℝ).subst (s • PowerSeries.logOf (series w))) (by\n    rw [PowerSeries.constantCoeff_eq,\n      PowerSeries.constantCoeff_subst_of_constantCoeff_zero (chammamScaledLogConstantCoeff w s),\n      PowerSeries.constantCoeff_exp, map_one])\n\n/-- Positivity on every real polynomial square. -/\ndef ChammamCauchyAttainment.Positive (w : Functional) : Prop :=\n  ∀ p : Polynomial ℝ, 0 ≤ w.val (p ^ 2)\n\n/-- The nonnegative, real exponents at which the Cauchy powers are positive. -/\ndef ChammamCauchyAttainment.Ip (w : Functional) : Set ℝ :=\n  {s | 0 ≤ s ∧ Positive (cauchyPower w s)}\n\n/-- The supremum of the nonnegative real positive exponents, allowing an infinite index. -/\nnoncomputable def ChammamCauchyAttainment.J (w : Functional) : EReal :=\n  sSup ((fun s : ℝ => (s : EReal)) '' Ip w)\n\n/-- The printed bound in the nonzero-mean branch. -/\nnoncomputable def ChammamCauchyAttainment.bound1 (w : Functional) : ℝ :=\n  2 * moment w 2 / moment w 1 ^ 2 - 1\n\n/-- The printed bound in the zero-mean, positive second moment branch. -/\nnoncomputable def ChammamCauchyAttainment.bound2 (w : Functional) : ℝ :=\n  2 * moment w 4 / moment w 2 ^ 2 - 1 - 2 * moment w 3 ^ 2 / moment w 2 ^ 3\n\nprivate noncomputable def rootPlus (a b : ℝ) : ℝ := (a + Real.sqrt (a ^ 2 + 4 * b)) / 2\nprivate noncomputable def rootMinus (a b : ℝ) : ℝ := (a - Real.sqrt (a ^ 2 + 4 * b)) / 2\n\nprivate noncomputable def weightPlus (a b : ℝ) : ℝ := -rootMinus a b / (rootPlus a b - rootMinus a b)\nprivate noncomputable def weightMinus (a b : ℝ) : ℝ := rootPlus a b / (rootPlus a b - rootMinus a b)\n\nprivate theorem chammamWeightsSum (a : ℝ) {b : ℝ} (hb : 0 < b) :\n    weightPlus a b + weightMinus a b = 1 := by\n  have hdiscr : 0 < a ^ 2 + 4 * b := by positivity\n  have hd : 0 < rootPlus a b - rootMinus a b := by\n    unfold rootPlus rootMinus\n    linarith [Real.sqrt_pos.2 hdiscr]\n  unfold weightPlus weightMinus\n  rw [← add_div, div_eq_iff hd.ne']\n  ring\n\n/-- The mean-zero, normalized positive functional at the two roots of `X² - aX - b`. -/\nnoncomputable def ChammamCauchyAttainment.twoPoint (a b : ℝ) (hb : 0 < b) : Functional :=\n  ⟨weightPlus a b • (dirac (rootPlus a b)).val +\n    weightMinus a b • (dirac (rootMinus a b)).val, by\n      change weightPlus a b * (dirac (rootPlus a b)).val 1 +\n        weightMinus a b * (dirac (rootMinus a b)).val 1 = 1\n      rw [(dirac (rootPlus a b)).property, (dirac (rootMinus a b)).property, mul_one, mul_one]\n      exact chammamWeightsSum a hb⟩\n\n/-- Chammam, Question 7.5, for the two moment bounds in Theorem 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ w : Functional,\n    (moment w 1 ≠ 0 →\n      (J w = (bound1 w : EReal) ↔ bound1 w = 0 ∨\n        (0 < bound1 w ∧ w = cauchyPower (dirac (bound1 w * moment w 1)) (bound1 w)⁻¹))) ∧\n    (moment w 1 = 0 → ∀ h₂ : 0 < moment w 2,\n      (J w = (bound2 w : EReal) ↔ bound2 w = 0 ∨\n        ∃ hB : 0 < bound2 w, w = cauchyPower\n          (twoPoint (moment w 3 / moment w 2) (bound2 w * moment w 2) (mul_pos hB h₂))\n          (bound2 w)⁻¹))\n",
+    "state": "preparing",
+    "target_digest": "29235502541afb81d58953015f0f358c0a8c5f777068f2d19dc26bfd6754b354"
+  },
+  "target_id": "proposition"
+}

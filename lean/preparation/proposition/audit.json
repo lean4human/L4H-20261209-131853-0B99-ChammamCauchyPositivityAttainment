@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree zero monomial is 1, so its moment is precisely the subtype property. The domain includes evaluation at zero and functionals with vanishing low moments.",
+      "clause": "normalized-functionals-and-moments",
+      "conclusion": "The defining moment sequence gives the ordinary formal series G_w with constant coefficient one, agreeing with the polynomial dual in §1 and the series construction in §2.",
+      "definitions": "The subtype records w(1) = 1. Evaluation on X to the nth power gives the raw moment, and PowerSeries.mk puts that raw moment in degree n.",
+      "dependencies": "The polynomial monomials form a real basis and PowerSeries.mk takes an unrestricted real coefficient in each degree. No convergence conditions enter the source construction.",
+      "hypotheses": "Real linearity belongs to the type of w and normalization belongs to the subtype. The domain includes signed functionals and arbitrary real raw moment sequences with zeroth moment one.",
+      "nonvacuity": "Evaluation at any real point is linear and sends 1 to 1. Linear combinations of evaluations with coefficients summing to 1 give further normalized examples.",
+      "quantifiers": "The outer binder ranges over every normalized real linear map on real polynomials. The moment and series definitions use every natural degree including zero.",
+      "scope_and_credit": "The normalized domain and raw moments are Chammam’s setup in §1 and §2, using the functional framework credited there to Sfaxi and Marcellán.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction includes every real s, including zero and negative values. At zero it has constant series 1 and yields evaluation at zero.",
+      "clause": "real-cauchy-power",
+      "conclusion": "The Cauchy power has series exp(s log G_w) and evaluates to 1 on the constant polynomial 1, as in §1 and Lemmas 2.1 and 2.3.",
+      "definitions": "The scaled formal logarithm of G_w is substituted into the formal exponential. The monomial basis reconstructs the functional from the resulting ordinary coefficients.",
+      "dependencies": "Substitution uses the zero constant term of the scaled logarithm. The constant coefficient of the exponential is 1, and the monomial basis gives a unique linear functional.",
+      "hypotheses": "The input constant coefficient is 1 by normalization, so its formal logarithm and all real scalar multiples have constant coefficient zero.",
+      "nonvacuity": "Every normalized evaluation functional has eligible series, and exponent zero always produces a normalized output with positive values on squares in the weak sense.",
+      "quantifiers": "For every normalized w and every real scalar s, the construction returns a normalized functional whose coefficients are prescribed in all natural degrees.",
+      "scope_and_credit": "The real Cauchy power is Chammam’s definition w^s = e^(sv) in §1, expressed via the ordinary formal series identities in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero gives evaluation at zero and belongs to Ip for every input. For the input evaluation at zero every nonnegative exponent is feasible, giving infinite index.",
+      "clause": "positivity-set-and-index",
+      "conclusion": "The Lean definitions recover both Ip and Indp from §1, with weak positivity allowing degenerate endpoint functionals and the extended real supremum allowing infinity.",
+      "definitions": "The inequality permits equality on a square. J is the extended real supremum of Ip after embedding its real elements in EReal.",
+      "dependencies": "The membership predicate uses real Cauchy power and pointwise evaluation on squares. The canonical real embedding into EReal supplies the order for the supremum.",
+      "hypotheses": "The test for membership in Ip requires s ≥ 0 and positivity of the power. The input w is normalized as a functional.",
+      "nonvacuity": "For every normalized w the zeroth power is positive, so the supremum uses a nonempty set and is at least zero.",
+      "quantifiers": "Positivity quantifies over every real polynomial square. The set Ip collects all real s at least zero for which the Cauchy power meets this condition.",
+      "scope_and_credit": "Chammam defines Ip and its index in §1 following references [12] and [13]. The separate positive-definite set Ipd belongs to other questions in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas can be zero or negative on the admitted branches. The statement compares the printed real value with J through the real embedding into EReal.",
+      "clause": "printed-moment-formulas",
+      "conclusion": "The quantities paired with J are exactly the raw-moment expressions λ₁ and λ₂ printed in Theorem 3.1(a) and (b).",
+      "definitions": "The first formula is 2m₂/m₁² − 1. The second formula is 2m₄/m₂² − 1 − 2m₃²/m₂³, using raw moments in each numerator and denominator.",
+      "dependencies": "The displayed raw formulas follow the paper’s expansion of log-moments through order four in Lemma 2.3 and Theorem 3.1.",
+      "hypotheses": "The first branch assumes m₁ ≠ 0. The second assumes m₁ = 0 and m₂ > 0. These hypotheses make every branch-specific denominator nonzero.",
+      "nonvacuity": "Evaluation at 1 lies in the first branch with B₁ = 1. The average of evaluation at −1 and 1 lies in the second branch with B₂ = 1.",
+      "quantifiers": "The formulas are defined on normalized w, with the equality problem using each formula on the corresponding branch of the universal target.",
+      "scope_and_credit": "Chammam supplies the two formulas in Theorem 3.1 and asks which functionals attain them in Question 7.5. The separate branch 3.1(c) already gives Ip explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B₁ = 0 is its own disjunct, with no reciprocal required. A negative B₁ gives false equality because J is at least zero. The branch allows either sign of m₁.",
+      "clause": "nonzero-first-moment-criterion",
+      "conclusion": "The extended real equation J(w) = B₁ is equivalent to B₁ = 0 or to B₁ > 0 together with equality of w and the indicated Cauchy power as normalized functionals.",
+      "definitions": "Dirac at c is real evaluation at c. In this branch the endpoint parameter is c = B₁m₁ and the Cauchy exponent is the reciprocal of B₁.",
+      "dependencies": "The criterion uses the raw formula, weak positivity with its extended real index, real Cauchy powers, and the evaluation functional as its endpoint.",
+      "hypotheses": "The outer implication requires m₁ ≠ 0. The positive-bound alternative requires B₁ > 0, making both the reciprocal and nonzero endpoint parameter valid.",
+      "nonvacuity": "Nonzero Dirac evaluations have B₁ = 1. The normalized functional 2δ₁ − δ₀ has m₁ = m₂ = 2 and gives the zero-bound disjunct.",
+      "quantifiers": "For every normalized w whose first raw moment is nonzero, the equivalence holds in both directions with the endpoint and reciprocal fixed by w.",
+      "scope_and_credit": "Theorem 6.1 and Remark 6.2(iii) give attainment for nonzero Dirac powers. The fixed TrureTuring result supplies exhaustiveness and the full criterion for Question 7.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction allows a = 0, yielding symmetric opposite support points and equal weights. The use of b > 0 ensures distinct roots and excludes degenerate one-point support.",
+      "clause": "two-point-endpoint",
+      "conclusion": "The defined linear combination has weight sum one and mean zero. It is the normalized mean-zero functional ρ with the two displayed support points and positive weights.",
+      "definitions": "The roots are r₊ = (a + √(a²+4b))/2 and r₋ = (a − √(a²+4b))/2. The Dirac weights at r₊ and r₋ are respectively −r₋/(r₊−r₋) and r₊/(r₊−r₋).",
+      "dependencies": "The endpoint uses the real square root, nonzero denominator r₊−r₋, and the linear structure on evaluations. The normalization proof supplies the subtype property.",
+      "hypotheses": "The input b > 0 gives one negative and one positive root and a positive root difference. In the branch the inequality follows from B₂ > 0 and m₂ > 0.",
+      "nonvacuity": "Taking a = 1 and b = 2 gives roots 2 and −1 with weights 1/3 and 2/3, a normalized asymmetric two-point functional with mean zero.",
+      "quantifiers": "The endpoint construction takes an arbitrary real a and a real b equipped with a proof of b > 0. Its evaluation is defined on every real polynomial.",
+      "scope_and_credit": "Remark 2.4 and §6.2 of Chammam cover the equal-weight symmetric endpoint. The general two-point endpoint in the criterion comes from the fixed TrureTuring classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When B₂ is zero the first disjunct suffices. Negative B₂ is below the index, which is at least zero. The centered branch with m₂ ≤ 0 is outside this formula’s domain.",
+      "clause": "centered-positive-second-moment-criterion",
+      "conclusion": "J(w) equals the finite embedded B₂ exactly when B₂ is zero or when B₂ is positive and w equals the canonical Cauchy power as a normalized functional.",
+      "definitions": "The canonical parameters are a = m₃/m₂ and b = B₂m₂. The functional in the positive alternative is the Cauchy power of ρ with reciprocal exponent 1/B₂.",
+      "dependencies": "The criterion uses the ordinary raw moments, positivity index, and weighted evaluation at the roots of X² − aX − b. The construction uses hB only to establish b > 0.",
+      "hypotheses": "The implication requires m₁ = 0 and h₂ requires m₂ > 0. In the positive alternative hB and h₂ make b positive, permitting the two-point constructor.",
+      "nonvacuity": "The mean-zero average of evaluation at −1 and 1 has m₂ = m₄ = 1 and B₂ = 1. Doubling that average and subtracting δ₀ gives B₂ = 0 with m₂ = 2.",
+      "quantifiers": "For every normalized w with zero first moment and positive second moment, both directions of the equivalence hold. The existential hB ranges over proofs of B₂ > 0.",
+      "scope_and_credit": "Theorem 6.3 and the paragraph after Corollary 6.4 give symmetric examples of attainment. The fixed TrureTuring result supplies the full equivalence, including asymmetric endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For Bᵢ = 0 the two formulas coincide and equality holds. For Bᵢ < 0 the corrected bound is zero and is attained, while equality with the negative printed value fails.",
+      "clause": "nonpositive-bound-boundary",
+      "conclusion": "The target gives equality with the printed Bᵢ exactly at Bᵢ = 0 within the nonpositive range. In the supporting boundary results J = 0 throughout that range, attaining the corrected bound.",
+      "definitions": "B₁ and B₂ denote the printed real formulas. The supporting uniform upper bound max(0,Bᵢ) uses zero as the minimum possible index because exponent zero is feasible.",
+      "dependencies": "The positive-exponent inequalities from the moment bounds combine with §1’s zero exponent. Fixed declarations bound1_boundary and bound2_boundary record the capped bounds and zero index.",
+      "hypotheses": "The branch moment tests keep the formulas defined. Only the Cauchy-power descriptions require a strictly positive bound, so both zero and negative printed bounds are allowed.",
+      "nonvacuity": "The functional 3δ₁ − 2δ₀ has m₁ = m₂ = 3 and B₁ = −1/3. The centered functional 3(δ₁ + δ₋₁)/2 − 2δ₀ has m₂ = m₄ = 3 and B₂ = −1/3.",
+      "quantifiers": "For each branch and every normalized w in that branch, the two biconditionals include all signs of its printed bound. The zero disjuncts explicitly apply to either branch.",
+      "scope_and_credit": "The paper prints the two formulas in Theorem 3.1 and always includes zero in Ip in §1. The cap and complete nonpositive boundary are documented by the fixed TrureTuring declarations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff09f29402d940552250ebbfc0b1bf6384f4663962f6a85b85ff3b38e054dd22",
+  "repository": "lean4human/L4H-20261209-131853-0B99-ChammamCauchyPositivityAttainment",
+  "reviewer_operation": "site-review-a7OcQ8WcIFgXRwnlnHHPntFSRkQRsJlUBbiSdYxxPSE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README expresses Chammam’s Question 7.5 as two universal biconditionals for the printed formulas of Theorem 3.1(a) and (b). Each matches the corresponding branch of wishpool_target_prop, including the converse, the parameters determined by raw moments, and the zero-bound disjunct. The supporting capped bounds handle all nonpositive printed values. The zero-index case in Theorem 3.1(c) and the infinite index at δ₀ are already answered in the paper. Chammam gives the examples in §6, and the pinned TrureTuring result provides the complete classification.",
+  "source_digest": "b0c20c82b4dfc99c0defbc68b241129d111a71390ab330c4f4c10bf3cb6b0636",
+  "target_id": "proposition"
+}
